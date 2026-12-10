@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env*
+!.env.example
+*.log
+*.backup.json
+CRM_copia_*.json
+CRM_importacion*.sql
+CRM_clientes_*.csv
+playwright-report/
+test-results/

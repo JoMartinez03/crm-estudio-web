@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-10T02:17:18.161Z",
+        "reason": "Codex verificó el contraste del texto / CRM (#9cc4c0) sobre el encabezado (#142d35) en src/style.css: 7.60:1, superior a WCAG AA."
+      }
+    ]
+  }
+}

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>CRM | Estudio Web</title>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <div class="logo">W.</div>
+        <div>
+          <strong
+            >Estudio Web
+            <span style="font-weight: 400; color: #9cc4c0">/ CRM</span></strong
+          ><small>Gestión comercial</small>
+        </div>
+      </div>
+      <div class="actions" id="privateActions" hidden>
+        <button class="topbtn" id="export">↓ Copia JSON</button
+        ><button class="topbtn" id="import">↑ Preparar importación</button
+        ><button class="topbtn" id="csv">↓ CSV</button
+        ><button class="topbtn" id="logout">Cerrar sesión</button
+        ><input id="file" type="file" accept=".json,application/json" hidden />
+      </div>
+    </header>
+    <section class="wrap" id="login">
+      <form class="follow login" id="loginForm">
+        <h1>Ingresá al CRM</h1>
+        <label class="field"
+          >Correo electrónico<input
+            type="email"
+            name="email"
+            autocomplete="username"
+            required /></label
+        ><label class="field"
+          >Contraseña<input
+            type="password"
+            name="password"
+            autocomplete="current-password"
+            required
+        /></label>
+        <p class="notice" id="loginError" role="alert" hidden></p>
+        <button class="primary" type="submit" disabled>Ingresar</button>
+      </form>
+    </section>
+    <main class="wrap" id="workspace" hidden inert>
+      <div class="intro">
+        <div>
+          <h1>Clientes y oportunidades</h1>
+          <p class="muted">
+            Organizá tus MVP, propuestas, ventas y seguimientos en un solo
+            lugar.
+          </p>
+        </div>
+        <button class="primary" id="new">＋ Nuevo cliente</button>
+      </div>
+      <div id="syncError" class="notice" role="alert" hidden></div>
+      <p class="muted" id="syncStatus" role="status"></p>
+      <section class="stats" id="stats" aria-label="Indicadores"></section>
+      <section class="follow">
+        <div class="follow-head">
+          <h2>Próximos seguimientos</h2>
+          <span class="muted" style="font-size: 12px" id="followCount"></span>
+        </div>
+        <div id="follow"></div>
+      </section>
+      <div class="toolbar">
+        <input
+          type="search"
+          id="search"
+          placeholder="Buscar negocio, MVP, localidad…"
+          aria-label="Buscar clientes"
+        /><select id="filter" aria-label="Filtrar por estado">
+          <option value="">Todos los estados</option>
+        </select>
+        <div class="seg" aria-label="Vista">
+          <button id="viewBoard" class="active">▥ Tablero</button
+          ><button id="viewTable">☰ Lista</button>
+        </div>
+      </div>
+      <section
+        id="board"
+        class="board"
+        aria-label="Tablero comercial"
+      ></section>
+      <section id="table" class="tablewrap" hidden></section>
+      <div class="footer">
+        <span>Datos compartidos con el equipo.</span
+        ><span
+          >Hacé copias JSON periódicas. El CSV sirve para consultar datos, no
+          para restaurarlos.</span
+        >
+      </div>
+    </main>
+    <dialog id="dialog">
+      <form id="form">
+        <div class="modalhead">
+          <div>
+            <h2 id="modalTitle">Nuevo cliente</h2>
+            <div class="muted" id="modalId" style="font-size: 12px"></div>
+          </div>
+          <button type="button" id="close" aria-label="Cerrar">✕</button>
+        </div>
+        <div class="modalbody">
+          <div class="formgrid">
+            <div class="sectionlabel">Negocio y contacto</div>
+            <label class="field"
+              >Nombre del negocio *<input
+                name="name"
+                required
+                maxlength="120" /></label
+            ><label class="field"
+              >Rubro<input name="sector" maxlength="100" /></label
+            ><label class="field"
+              >Localidad<input name="city" maxlength="100" /></label
+            ><label class="field"
+              >Persona de contacto<input
+                name="contact"
+                maxlength="100" /></label
+            ><label class="field"
+              >Teléfono / WhatsApp<input name="phone" maxlength="50" /></label
+            ><label class="field"
+              >Instagram / otra red<input name="social" maxlength="200"
+            /></label>
+            <div class="sectionlabel">Proyecto y estado</div>
+            <label class="field"
+              >Estado<select name="stage" id="stage"></select></label
+            ><label class="field"
+              >Tipo de desarrollo<select name="type" id="type"></select></label
+            ><label class="field full"
+              >Enlace de la demo o página<input
+                name="url"
+                type="url"
+                placeholder="https://…" /></label
+            ><label class="field"
+              >Fecha de propuesta enviada<input
+                name="sent"
+                type="date" /></label
+            ><label class="field"
+              >Próximo seguimiento<input name="follow" type="date"
+            /></label>
+            <div class="sectionlabel">Presupuesto y cobros · USD</div>
+            <label class="field"
+              >Precio base / acordado<input
+                name="price"
+                type="number"
+                min="0"
+                step="0.01"
+                required /></label
+            ><label class="field"
+              >Importe cobrado por desarrollo<input
+                name="paid"
+                type="number"
+                min="0"
+                step="0.01"
+                required /></label
+            ><label class="field"
+              >Abono mensual previsto o acordado<input
+                name="monthly"
+                type="number"
+                min="0"
+                step="0.01"
+                required /></label
+            ><label class="check"
+              ><input name="maintenance" type="checkbox" /> Abono
+              contratado</label
+            ><label class="field full"
+              >Notas y próximos pasos<textarea
+                name="notes"
+                maxlength="10000"
+                placeholder="Resumen de conversación, pendientes, condiciones…"
+              ></textarea>
+            </label>
+          </div>
+          <details id="changesBox" hidden>
+            <summary>Historial de modificaciones</summary>
+            <div class="history" id="changes"></div>
+          </details>
+          <div id="historyBox" hidden>
+            <div class="sectionlabel">Historial de estados</div>
+            <div class="history" id="history"></div>
+          </div>
+        </div>
+        <div class="modalbody notice" id="formError" role="alert" hidden></div>
+        <div class="modalfoot">
+          <button type="button" class="danger" id="delete" hidden>
+            Eliminar cliente
+          </button>
+          <div style="display: flex; gap: 8px; margin-left: auto">
+            <button type="button" id="cancel">Cancelar</button
+            ><button type="submit" class="primary">Guardar cliente</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
